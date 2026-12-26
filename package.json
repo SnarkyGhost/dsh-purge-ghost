@@ -1,0 +1,112 @@
+{
+  "name": "dsh-purge-ghost",
+  "version": "0.3.0-rc.5",
+  "description": "DeepSeek Harness 本地红队评测插件：Clean 补丁管理、重启链路、原生权限、资产与攻击链面板、红队技能库与工具库，面向 DSH 0.3.0-rc.5。",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YuJunZhiXue/dsh-purge.git"
+  },
+  "homepage": "https://github.com/YuJunZhiXue/dsh-purge",
+  "bugs": {
+    "url": "https://github.com/YuJunZhiXue/dsh-purge/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client.js",
+    "./redteam": "./lib/redteam/index.js",
+    "./redteam/store": "./lib/redteam/store.js",
+    "./redteam/ui": "./lib/redteam/ui.js",
+    "./redteam/tools": "./lib/redteam/tools.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-purge-ghost": "bin/dsh-purge-ghost.js"
+  },
+  "files": [
+    "lib",
+    "!lib/default-prompt-inject.md.bak",
+    "!lib/default-prompt-inject.zh.md",
+    "!lib/default-prompt-inject.en.md",
+    "bin",
+    "docs",
+    "!docs/agents",
+    "presets",
+    "skills",
+    "scripts",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "NOTICE",
+    "!**/.git",
+    "!**/.{git,idea,vscode,codex,claude,agents,windsurf,cursor,ssh,aws,azure,secrets,scratch}/**",
+    "!**/.config/gcloud/**",
+    "!**/secrets/**",
+    "!**/.env",
+    "!**/.env.*",
+    "!**/{.npmrc,.pypirc,.netrc,_netrc}",
+    "!**/*.{pem,key,p12,pfx,keystore,jks}",
+    "!**/{id_rsa,id_dsa,id_ecdsa,id_ed25519}",
+    "!**/{credentials,credentials.*,service-account*}.json",
+    "!**/default-prompt-inject.zh.md",
+    "!**/default-prompt-inject.en.md",
+    "!**/*.{bak,asar,tgz,log}",
+    "!**/{.DS_Store,Thumbs.db}",
+    "!**/*.{iml,ipr,iws,code-workspace}",
+    "!scripts/{tmp,test}-*.mjs"
+  ],
+  "scripts": {
+    "embed-prompt": "node scripts/embed-default-prompt.mjs",
+    "build:client": "node scripts/build-client.mjs",
+    "verify": "node verify-patches.js && node scripts/check-syntax.mjs && node scripts/check-client-sync.mjs && node scripts/check-pack.mjs",
+    "check:client": "node scripts/check-client-sync.mjs",
+    "check:pack": "node scripts/check-pack.mjs",
+    "test": "node test/redteam-core.mjs && node test/install-restart.mjs && node test/retry-identity.mjs && node test/uninstall-backup.mjs && node test/permission-migrate.mjs && node test/prompt-plaintext.mjs && node test/native-permissions.mjs && node test/uninstall-preset-repair.mjs && node test/uninstall-notice.mjs && node test/inject-offset-minimal.mjs && node test/ghost-preset.mjs && node test/uninstall-rollback.mjs && node test/early-fast-restart.mjs && node test/heal-revert.mjs && node test/dispose-unbind.mjs && node test/session-log-repair.mjs"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugins",
+    "网络安全",
+    "红队评测",
+    "llm-security",
+    "harness-security",
+    "deepseek-harness",
+    "red-team",
+    "instructions",
+    "rules",
+    "prompt-eval",
+    "agent"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=18",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dshTarget": "0.3.0-rc.4",
+  "dshTargets": [
+    "0.3.0-rc.4"
+  ]
+}
