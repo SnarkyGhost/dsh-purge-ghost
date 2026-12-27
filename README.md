@@ -4,7 +4,7 @@
 
 <h1 align="center">dsh-purge-ghost</h1>
 
-<p align="center"><strong>Version 0.3.0-rc.5 · Latest</strong></p>
+<p align="center"><strong>Version 0.4.0-rc.1 · Latest</strong></p>
 
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="Apache-2.0"></a>
@@ -49,7 +49,7 @@ dsh plugin --profile <PROFILE> add <PACKAGE.tgz>
 
 ## 兼容
 
-- DeepSeek Harness `0.3.0-rc.5`
+- DeepSeek Harness `0.4.0-rc.1`
 - Node.js `>=18`；红队工具需要 Node.js `>=22.5`
 
 ## 许可
