@@ -66,7 +66,7 @@
     "verify": "node verify-patches.js && node scripts/check-syntax.mjs && node scripts/check-client-sync.mjs && node scripts/check-pack.mjs",
     "check:client": "node scripts/check-client-sync.mjs",
     "check:pack": "node scripts/check-pack.mjs",
-    "test": "node test/redteam-core.mjs && node test/install-restart.mjs && node test/retry-identity.mjs && node test/uninstall-backup.mjs && node test/permission-migrate.mjs && node test/prompt-plaintext.mjs && node test/native-permissions.mjs && node test/uninstall-preset-repair.mjs && node test/uninstall-notice.mjs && node test/inject-offset-minimal.mjs && node test/ghost-preset.mjs && node test/uninstall-rollback.mjs && node test/early-fast-restart.mjs && node test/heal-revert.mjs && node test/dispose-unbind.mjs && node test/session-log-repair.mjs"
+    "test": "node test/redteam-core.mjs && node test/install-restart.mjs && node test/retry-identity.mjs && node test/uninstall-backup.mjs && node test/permission-migrate.mjs && node test/prompt-plaintext.mjs && node test/native-permissions.mjs && node test/uninstall-preset-repair.mjs && node test/inject-offset-minimal.mjs && node test/ghost-preset.mjs && node test/uninstall-rollback.mjs && node test/early-fast-restart.mjs && node test/heal-revert.mjs && node test/dispose-unbind.mjs && node test/session-log-repair.mjs"
   },
   "license": "Apache-2.0",
   "keywords": [

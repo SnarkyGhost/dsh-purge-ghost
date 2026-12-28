@@ -25,9 +25,6 @@ const fullscreenJs = readFileSync(join(root, "lib", "ui-fullscreen.js"), "utf8")
   .replace(/\nexport\s*\{[^}]+\};?\s*$/m, "\n")
   .replace(/\bexport\s+(?=function|const|let|class)/g, "")
   .replace(/\r\n/g, "\n");
-const uninstallNoticeClientJs = readFileSync(join(root, "lib", "uninstall-notice-client.js"), "utf8")
-  .replace(/\bexport\s+(?=function|const|let|class)/g, "")
-  .replace(/\r\n/g, "\n");
 function embedJavaScript(source, markerBegin, markerEnd, script, factoryMarker) {
 	const fragment = markerBegin + "\n" + script.trim() + "\n" + markerEnd;
 	const previousStart = source.indexOf(markerBegin);
@@ -120,7 +117,6 @@ let client = readFileSync(clientPath, "utf8");
 client = embedStyles(client, "const PURGE_CSS = `", "DSH_PRODUCT_SHELL", sharedTheme + "\n\n" + readFileSync(join(root, "lib", "product-shell.css"), "utf8") + "\n\n" + glassSkin + "\n\n" + workbenchLayout);
 client = embedJavaScript(client, THEME_BEGIN, THEME_END, sharedThemeJs, "factory: (require) => {");
 client = embedJavaScript(client, "/* __DSH_PURGE_FULLSCREEN_BEGIN__ */", "/* __DSH_PURGE_FULLSCREEN_END__ */", fullscreenJs, "factory: (require) => {");
-client = embedJavaScript(client, "/* __DSH_PURGE_UNINSTALL_NOTICE_BEGIN__ */", "/* __DSH_PURGE_UNINSTALL_NOTICE_END__ */", uninstallNoticeClientJs, "factory: (require) => {");
 if (!client.includes(BEGIN) || !client.includes(END)) {
 	throw new Error("client.js missing drill markers; run patch-client-dock.mjs first");
 }
